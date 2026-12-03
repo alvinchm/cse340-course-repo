@@ -30,4 +30,16 @@ if (process.env.NODE_ENV && process.env.NODE_ENV.toLowerCase().includes('dev')) 
     db = pool;
 }
 
+const testConnection = async () => {
+    try {
+        const res = await db.query('SELECT NOW() as current_time');
+        console.log('Database connection successful:', res.rows[0].current_time);
+        return true;
+    } catch (error) {
+        console.error('Database connection failed:', error.message);
+        throw error;
+    }
+};
+
 export default db;
+export { testConnection };
