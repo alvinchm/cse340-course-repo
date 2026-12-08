@@ -289,6 +289,60 @@ input[type="password"] {
     background-color: #f5f7fa;
 }
 
+.volunteer-section {
+    margin: 1.5rem 0;
+    padding: 1rem;
+    background-color: #f8f9fa;
+    border-left: 4px solid #0b5ed7;
+    border-radius: 4px;
+}
+
+.volunteer-status {
+    font-weight: 600;
+    color: #198754;
+    margin-bottom: 0.5rem;
+}
+
+.volunteer-link,
+.volunteer-remove-link {
+    display: inline-block;
+    padding: 0.45rem 0.9rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.volunteer-link {
+    background-color: #0b5ed7;
+    color: #fff;
+}
+
+.volunteer-remove-link {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+.volunteering-section {
+    margin-top: 2rem;
+}
+
+.volunteering-list {
+    list-style: none;
+    padding: 0;
+}
+
+.volunteering-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
 @media (max-width: 768px) {
     .header-container {
         flex-direction: column;

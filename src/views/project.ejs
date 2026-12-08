@@ -40,6 +40,21 @@
                         <p><a href="/edit-project/<%= project.project_id %>">Edit Project</a></p>
                         <p><a href="/assign-categories/<%= project.project_id %>">Edit Categories</a></p>
                         <% } %>
+
+                            <% if (isLoggedIn) { %>
+                                <div class="volunteer-section">
+                                    <% if (isVolunteered) { %>
+                                        <p class="volunteer-status">You are volunteering for this project.</p>
+                                        <p><a class="volunteer-remove-link"
+                                                href="/unvolunteer/<%= project.project_id %>">Remove Volunteering</a>
+                                        </p>
+                                        <% } else { %>
+                                            <p><a class="volunteer-link"
+                                                    href="/volunteer/<%= project.project_id %>">Volunteer for this
+                                                    Project</a></p>
+                                            <% } %>
+                                </div>
+                                <% } %>
         </div>
     </main>
     <%- include('partials/footer') %>

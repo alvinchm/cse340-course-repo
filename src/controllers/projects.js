@@ -7,6 +7,11 @@ import {
 } from '../models/projects.js';
 import { getAllOrganizations } from '../models/organizations.js';
 import { getCategoriesByProjectId } from '../models/categories.js';
+import {
+    addVolunteer,
+    removeVolunteer,
+    isUserVolunteered
+} from '../models/volunteers.js';
 
 const NUMBER_OF_UPCOMING_PROJECTS = 5;
 
@@ -46,10 +51,14 @@ const showProjectDetailsPage = async (req, res, next) => {
         err.status = 404;
         return next(err);
     }
-
     const categories = await getCategoriesByProjectId(projectId);
+    let isVolunteered = false;
+    if (req.session && req.session.user) {
+        isVolunteered = await isUserVolunteered(projectId, req.session.user.user_id);
+    }
+
     const title = project.title;
-    res.render('project', { title, project, categories });
+    res.render('project', { title, project, categories, isVolunteered });
 };
 
 const showNewProjectForm = async (req, res) => {
@@ -119,6 +128,41 @@ const processEditProjectForm = async (req, res) => {
     }
 };
 
+const processVolunteerProject = async (req, res) => {
+    const projectId = req.params.id;
+    const userId = req.session.user.user_id;
+
+    try {
+        await addVolunteer(projectId, userId);
+        req.flash('success', 'You have volunteered for this project!');
+        res.redirect(`/project/${projectId}`);
+    } catch (error) {
+        console.error('Error volunteering for project:', error);
+        req.flash('error', 'Unable to volunteer for this project.');
+        res.redirect(`/project/${projectId}`);
+    }
+};
+
+const processUnvolunteerProject = async (req, res) => {
+    const projectId = req.params.id;
+    const userId = req.session.user.user_id;
+
+    try {
+        await removeVolunteer(projectId, userId);
+        req.flash('success', 'You are no longer volunteering for this project.');
+
+        if (req.query.redirect === 'dashboard') {
+            return res.redirect('/dashboard');
+        }
+
+        res.redirect(`/project/${projectId}`);
+    } catch (error) {
+        console.error('Error removing volunteer:', error);
+        req.flash('error', 'Unable to remove volunteering status.');
+        res.redirect('/dashboard');
+    }
+};
+
 export {
     showProjectsPage,
     showProjectDetailsPage,
@@ -126,5 +170,7 @@ export {
     processNewProjectForm,
     showEditProjectForm,
     processEditProjectForm,
+    processVolunteerProject,
+    processUnvolunteerProject,
     projectValidation
 };
